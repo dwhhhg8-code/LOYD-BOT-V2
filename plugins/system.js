@@ -959,7 +959,7 @@ await dolxie.sendMessage(m.chat, {
  nativeFlowInfo: {
  name: 'single_select',
  paramsJson: JSON.stringify({
- title: '𝐋𝐎𝐘𝐃',
+ title: '𝑺𝒑𝒊𝒅𝒆𝒓',
  sections: [
 {
  title: '┊أقـسـام الـبـوت┊',
@@ -1062,7 +1062,7 @@ await dolxie.sendMessage(m.chat, {
  nativeFlowInfo: {
  name: 'single_select',
  paramsJson: JSON.stringify({
- title: '𝐋𝐎𝐘𝐃',
+ title: '𝑺𝒑𝒊𝒅𝒆𝒓',
  sections: [
  {
  title: '┊أقـسـام الـبـوت┊',
@@ -1162,7 +1162,7 @@ await dolxie.sendMessage(m.chat, {
  nativeFlowInfo: {
  name: 'single_select',
  paramsJson: JSON.stringify({
- title: '𝐋𝐎𝐘𝐃',
+ title: '𝑺𝒑𝒊𝒅𝒆𝒓',
  sections: [
  {
  title: 'LIST MENU',

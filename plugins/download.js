@@ -927,7 +927,7 @@ case "sc": case "script": {
 *انا غـيـر مسـؤول عـن أي اسـتـخـدام مـخـالـف للـبـوت*
 
 *سـكـربـت تـنـزيـل الـبـوت*
-https://github.com/Loydsumer/LOYD-BOT-V2
+https://github.com/dwhhhg8-code/LOYD-BOT-V2
 
 *قـنـاة الـبـوت عـشـان أي تـحـديـث جـديـد*
 https://whatsapp.com/channel/0029Vb6kG3s0AgW2lYD8ad1L
@@ -1965,7 +1965,7 @@ break
 
 case "animemenu": {
 let teks = `أهلاً ${pushname} 🎉,
-أنا 𝐋𝐎𝐘𝐃 بوت مساعدك الشخصي للمجموعات والمتجر والتحميل
+أنا 𝑺𝒑𝒊𝒅𝒆𝒓 بوت مساعدك الشخصي للمجموعات والمتجر والتحميل
 
 يرجى عدم الإرسال المتكرر، اترك 5 ثوان بين كل أمر!
 

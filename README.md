@@ -1,11 +1,11 @@
-# 𝐋𝐎𝐘𝐃 — WhatsApp Bot
+# 🕷️ 𝑺𝒑𝒊𝒅𝒆𝒓 — WhatsApp Bot
 
 <div align="center">
-  <img src="https://files.catbox.moe/lgrhj3.jpg" alt="LOYD BOT" width="500"/>
+  <img src="https://i.pinimg.com/originals/5b/d6/37/5bd6378ac016bb7a79058427fea61c90.jpg" alt="Spider BOT" width="500"/>
 
-  [![GitHub](https://img.shields.io/badge/GitHub-Loydsumer-blue?style=for-the-badge&logo=github)](https://github.com/Loydsumer)
-  [![WhatsApp](https://img.shields.io/badge/WhatsApp-Owner-green?style=for-the-badge&logo=whatsapp)](https://wa.me/4917672339436)
-  [![WhatsApp](https://img.shields.io/badge/WhatsApp-Channel-orange?style=for-the-badge&logo=whatsapp)](https://whatsapp.com/channel/0029Vb6kG3s0AgW2lYD8ad1L)
+  [![GitHub](https://img.shields.io/badge/GitHub-dwhhhg8--code-blue?style=for-the-badge&logo=github)](https://github.com/dwhhhg8-code)
+  [![WhatsApp](https://img.shields.io/badge/WhatsApp-Owner-green?style=for-the-badge&logo=whatsapp)](https://wa.me/201125166486)
+  [![WhatsApp](https://img.shields.io/badge/WhatsApp-Channel-orange?style=for-the-badge&logo=whatsapp)](https://whatsapp.com/channel/0029Vb8QIpSJ3juu0VHRyU0v)
 
   **بوت واتساب خفيف وسريع مبني على [flash-baileys](https://github.com/dwhhhg8-code/---)**
 
@@ -97,25 +97,25 @@ CODE_NUMBER=966501234567 npm start
 لتعديل اسم البوت والمالك افتح `loyd.js` وعدّل:
 
 ```js
-global.botname   = "𝐋𝐎𝐘𝐃"
-global.ownername = "مطور البوت"
-global.botNumber = "4917672339436"
-global.suittag   = "4917672339436"
-global.thumb     = "https://files.catbox.moe/lgrhj3.jpg"
+global.botname   = "𝑺𝒑𝒊𝒅𝒆𝒓"
+global.ownername = "𝖍𝖆𝖎𝖙𝖍𝖆𝖒"
+global.botNumber = "201125166486"
+global.suittag   = "201125166486"
+global.thumb     = "https://i.pinimg.com/originals/5b/d6/37/5bd6378ac016bb7a79058427fea61c90.jpg"
 ```
 
 أو غيّر الهوية بالكامل (الاسم، الحقوق، الصور، القناة) بدون تعديل الكود:
 
 ```bash
-BOT_NAME="𝐒𝐏𝐈𝐃𝐄𝐑" \
+BOT_NAME="𝑺𝒑𝒊𝒅𝒆𝒓" \
 OWNER_NAME="اسمك" \
-OWNER_NUMBER="4917672339436" \
+OWNER_NUMBER="201125166486" \
 BOT_THUMB="https://example.com/spider.jpg" \
-PACK_NAME="𝐒 𝐏 𝐈 𝐃 𝐄 𝐑" \
-WATERMARK="𝐒𝐏𝐈𝐃𝐄𝐑" \
-CHANNEL_NAME="𝐒𝐏𝐈𝐃𝐄𝐑" \
-CHANNEL_ID="120363xxxxxxxxxx@newsletter" \
-CHANNEL_LINK="https://whatsapp.com/channel/xxxxxxxx" \
+PACK_NAME="spider" \
+WATERMARK="𝑺𝒑𝒊𝒅𝒆𝒓" \
+CHANNEL_NAME="🕷️ 𝐒𝐩𝐢𝐝𝐞𝐫 🕷️" \
+CHANNEL_ID="120363410090342500@newsletter" \
+CHANNEL_LINK="https://whatsapp.com/channel/0029Vb8QIpSJ3juu0VHRyU0v" \
 npm start
 ```
 
@@ -198,15 +198,15 @@ npm start
 
 ## 👤 الدعم
 
-- **المالك:** [تواصل معي](https://wa.me/4917672339436)
-- **القناة:** [انضم هنا](https://whatsapp.com/channel/0029Vb6kG3s0AgW2lYD8ad1L)
+- **المالك:** [تواصل معي](https://wa.me/201125166486)
+- **القناة:** [انضم هنا](https://whatsapp.com/channel/0029Vb8QIpSJ3juu0VHRyU0v)
 
 ---
 
 <div align="center">
 
-**صُنع بـ ❤️ بواسطة [Loydsumer](https://github.com/Loydsumer)**
+**صُنع بـ ❤️ بواسطة [𝖍𝖆𝖎𝖙𝖍𝖆𝖒](https://github.com/dwhhhg8-code)**
 
-**© 2026 𝐋𝐎𝐘𝐃 — جميع الحقوق محفوظة**
+**© 2026 🕷️ 𝑺𝒑𝒊𝒅𝒆𝒓 — جميع الحقوق محفوظة**
 
 </div>

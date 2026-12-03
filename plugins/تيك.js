@@ -42,7 +42,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
       }
 
       const { title, duration, author, created_at, type, images, music, play } = data
-      const caption = `~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n       📥 *تـحـمـيل 𝐓𝐢𝐤𝐓𝐨𝐤 : 𝐉𝐀𝐕𝐈𝐄𝐑*\n~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n\n📝 *الـعنوان:* ${title || 'بـدون عـنوان'}\n👤 *الـمؤلف:* ${author?.nickname || 'غـير مـحدد'}\n⏳ *الـمدة:* ${duration ?? '0'} ثـانية\n\nبـواسطة: *𝐉𝐀𝐕𝐈𝐄𝐑 𝐁𝐎𝐓*\nالـمطور: *𝐋𝐎𝐘𝐃* 🫡\n~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~`
+      const caption = `~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n       📥 *تـحـمـيل 𝐓𝐢𝐤𝐓𝐨𝐤 : 𝑺𝒑𝒊𝒅𝒆𝒓*\n~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n\n📝 *الـعنوان:* ${title || 'بـدون عـنوان'}\n👤 *الـمؤلف:* ${author?.nickname || 'غـير مـحدد'}\n⏳ *الـمدة:* ${duration ?? '0'} ثـانية\n\nبـواسطة: *𝑺𝒑𝒊𝒅𝒆𝒓*\nالـمطور: *𝑺𝒑𝒊𝒅𝒆𝒓* 🫡\n~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~`
 
       // إذا كان المنشور عبارة عن صور (Slideshow)
       if (type === 'image' && Array.isArray(images) && images.length) {
@@ -65,7 +65,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 
     // الحالة الثانية: البحث (عبر الكلمات المفتاحية)
-    await conn.reply(m.chat, `~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n\n📡 *جـاري تـفتيش مـستودعات TikTok... تـحت إشـراف 𝐋𝐎𝐘𝐃.*\n\n~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~`, m)
+    await conn.reply(m.chat, `~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n\n📡 *جـاري تـفتيش مـستودعات TikTok... تـحت إشـراف 𝑺𝒑𝒊𝒅𝒆𝒓.*\n\n~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~`, m)
 
     const form = new URLSearchParams()
     form.append('keywords', text)
@@ -100,7 +100,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
           text: `📝 *الـعنوان:* ${v.title || 'فـيديو تـيك تـوك'}\n👤 *الـمؤلف:* ${v.author?.nickname || 'مـجهول'}\n⏳ *الـمدة:* ${v.duration} ثـانية`
         }),
         footer: proto.Message.InteractiveMessage.Footer.fromObject({
-          text: '𝐉𝐀𝐕𝐈𝐄𝐑 𝐁𝐎𝐓 — نـظام الـبحث'
+          text: '𝑺𝒑𝒊𝒅𝒆𝒓 — نـظام الـبحث'
         }),
         header: proto.Message.InteractiveMessage.Header.fromObject({
           title: `𝐓𝐢𝐤𝐓𝐨𝐤 𝐑𝐞𝐬𝐮𝐥𝐭`,
@@ -120,7 +120,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
           message: {
             interactiveMessage: proto.Message.InteractiveMessage.fromObject({
               body: proto.Message.InteractiveMessage.Body.create({
-                text: `~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n       🎬 *رادار الـتـيك تـوك : 𝐉𝐀𝐕𝐈𝐄𝐑*\n~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n\n✅ *نـتائج الـبحث عـن:* [ ${text} ]\n\nبـواسطة: *𝐉𝐀𝐕𝐈𝐄𝐑 𝐁𝐎𝐓*\nالـمطور: *𝐋𝐎𝐘𝐃* 🫡`
+                text: `~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n       🎬 *رادار الـتـيك تـوك : 𝑺𝒑𝒊𝒅𝒆𝒓*\n~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~\n\n✅ *نـتائج الـبحث عـن:* [ ${text} ]\n\nبـواسطة: *𝑺𝒑𝒊𝒅𝒆𝒓*\nالـمطور: *𝑺𝒑𝒊𝒅𝒆𝒓* 🫡`
               }),
               footer: proto.Message.InteractiveMessage.Footer.create({
                 text: 'اسـحب لـلـيمين لـرؤية الـفـيديوهات ⮕'
@@ -134,8 +134,8 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
               contextInfo: {
                 externalAdReply: {
                   showAdAttribution: true,
-                  title: `𝐉𝐀𝐕𝐈𝐄𝐑 𝐁𝐎𝐓 : TikTok Search 📡`,
-                  body: `𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐛𝐲 𝐋𝐎𝐘𝐃`,
+                  title: `𝑺𝒑𝒊𝒅𝒆𝒓 : TikTok Search 📡`,
+                  body: `𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐛𝐲 𝑺𝒑𝒊𝒅𝒆𝒓`,
                   thumbnailUrl: 'https://files.catbox.moe/04oxwn.jpg',
                   sourceUrl: 'https://whatsapp.com/channel/0029Vb6kG3s0AgW2lYD8ad1L'
                 }
