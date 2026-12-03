@@ -12,7 +12,7 @@ const {
 
   delay
 
-} = require('@whiskeysockets/baileys')
+} = require('flash-baileys')
 
 const axios = require('axios')
 
@@ -47,6 +47,9 @@ const {
   writeExif, imageToWebp, videoToWebp, writeExifImg, writeExifVid
 
 } = require('../loyd')
+
+const domain = process.env.PTERO_DOMAIN || ''
+const apikey = process.env.PTERO_APIKEY || ''
 
 module.exports = async (dolxie, m, chatUpdate, mek, store, setting) => {
 
@@ -262,7 +265,7 @@ module.exports = async (dolxie, m, chatUpdate, mek, store, setting) => {
 
     try { own = JSON.parse(fs.readFileSync('./database/owner.json')) } catch (e) { own = [] }
 
-    try { res = JSON.parse(fs.readFileSync('./data/default-db/reseller.json')) } catch (e) { res = [] }
+    try { res = JSON.parse(fs.readFileSync('./database/reseller.json')) } catch (e) { res = [] }
 
     const isOwner = [owner, ...own]
 
@@ -286,7 +289,7 @@ module.exports = async (dolxie, m, chatUpdate, mek, store, setting) => {
 
     }
 
-    const contacts = JSON.parse(fs.readFileSync('./database/contacts.json'))
+    const contacts = (() => { try { const v = JSON.parse(fs.readFileSync('./database/contacts.json')); return Array.isArray(v) ? v : [] } catch (e) { return [] } })()
 
     const isContacts = contacts.includes(sender)
 
@@ -355,6 +358,8 @@ module.exports = async (dolxie, m, chatUpdate, mek, store, setting) => {
       m.reply('هذه الميزة للمجموعات فقط')
 
     }
+
+    const onlyOa = onlyOwn
 
     const onlyPrivat = () => {
 
@@ -692,27 +697,27 @@ ${chalk.cyan('🧩 Command  :')} ${chalk.redBright(command)}
 
             if (sholat === "Fajr") {
 
-              thumbislam = "https://telegra.ph/file/b666be3c20c68d9bd0139.jpg"
+              var thumbislam = "https://telegra.ph/file/b666be3c20c68d9bd0139.jpg"
 
             } else if (sholat === "Dzuhur") {
 
-              thumbislam = "https://telegra.ph/file/5295095dad53783b9cd64.jpg"
+              var thumbislam = "https://telegra.ph/file/5295095dad53783b9cd64.jpg"
 
             } else if (sholat === "Ashar") {
 
-              thumbislam = "https://telegra.ph/file/c0e1948ad75a2cba22845.jpg"
+              var thumbislam = "https://telegra.ph/file/c0e1948ad75a2cba22845.jpg"
 
             } else if (sholat === "Magrib") {
 
-              thumbislam = "https://telegra.ph/file/0082ad9c0e924323e08a6.jpg"
+              var thumbislam = "https://telegra.ph/file/0082ad9c0e924323e08a6.jpg"
 
             } else if (sholat === "Isya") {
 
-              thumbislam = "https://telegra.ph/file/fd141833a983afa0a8412.jpg"
+              var thumbislam = "https://telegra.ph/file/fd141833a983afa0a8412.jpg"
 
             } else {
 
-              thumbislam = "https://telegra.ph/file/687fd664f674e90ae1079.jpg"
+              var thumbislam = "https://telegra.ph/file/687fd664f674e90ae1079.jpg"
 
             }
 
@@ -778,13 +783,13 @@ ${chalk.cyan('🧩 Command  :')} ${chalk.redBright(command)}
 
       function Return(sul) {
 
-        sat = JSON.stringify(sul, null, 2)
+        var sat = JSON.stringify(sul, null, 2)
 
-        bang = util.format(sat)
+        var bang = util.format(sat)
 
         if (sat == undefined) {
 
-          bang = util.format(sul)
+          var bang = util.format(sul)
 
         }
 
@@ -962,11 +967,11 @@ ${chalk.cyan('🧩 Command  :')} ${chalk.redBright(command)}
 
 // STORE      
 
-const tujuanA = path.join(__dirname, 'database', 'products.json');
+const tujuanA = path.join(__dirname, '..', 'database', 'products.json');
 
-const tujuanB = path.join(__dirname, 'database', 'historyt.json');
+const tujuanB = path.join(__dirname, '..', 'database', 'historyt.json');
 
-const tujuanC = path.join(__dirname, 'database', 'discounts.json');   
+const tujuanC = path.join(__dirname, '..', 'database', 'discounts.json');   
 
       
 
@@ -2318,7 +2323,7 @@ Gunakan dengan cara ${_p}dana`)
 
       if (!args[0]) return m.reply(`Contoh: ${p_c} nomor`)
 
-      bnnd = text.split("|")[0].replace(/[^0-9]/g, '')
+      let bnnd = text.split("|")[0].replace(/[^0-9]/g, '')
 
       let cekseler = await dolxie.onWhatsApp(bnnd + `@s.whatsapp.net`)
 
@@ -2326,7 +2331,7 @@ Gunakan dengan cara ${_p}dana`)
 
       res.push(bnnd)
 
-      fs.writeFileSync('./data/default-db/reseller.json', JSON.stringify(res))
+      fs.writeFileSync('./database/reseller.json', JSON.stringify(res))
 
       m.reply(`Berhasil addreseller`)
 
@@ -2342,13 +2347,13 @@ Gunakan dengan cara ${_p}dana`)
 
       if (!args[0]) return m.reply(`Contoh: ${p_c} nomor`)
 
-      yaki = text.split("|")[0].replace(/[^0-9]/g, '')
+      let yaki = text.split("|")[0].replace(/[^0-9]/g, '')
 
-      unp = res.indexOf(yaki)
+      let unp = res.indexOf(yaki)
 
       res.splice(unp, 1)
 
-      fs.writeFileSync('./data/default-db/reseller.json', JSON.stringify(res))
+      fs.writeFileSync('./database/reseller.json', JSON.stringify(res))
 
       m.reply(`Berhasil delreseller`)
 
@@ -2362,7 +2367,7 @@ Gunakan dengan cara ${_p}dana`)
 
       if (!isOwner) return onlyOwn()
 
-      tekso = `List reseller\nTotal: ${res.length}\n\n`
+      let tekso = `List reseller\nTotal: ${res.length}\n\n`
 
       for (let i of res) {
 
@@ -2776,7 +2781,7 @@ Gunakan dengan cara ${_p}dana`)
 
       if (jumlahSampah > 0) {
 
-        edit3(teks, `Menghapus ${jumlahSampah} file sampah.`, `Sukses menghapus semua sampah.`)
+        m.reply(`Sukses menghapus semua sampah.`)
 
         all.forEach(file => {
 
@@ -2786,7 +2791,7 @@ Gunakan dengan cara ${_p}dana`)
 
       } else {
 
-        edit2(teks, `Tidak ada file sampah untuk dihapus.`)
+        m.reply(`Tidak ada file sampah untuk dihapus.`)
 
       }
 
@@ -2822,7 +2827,7 @@ Gunakan dengan cara ${_p}dana`)
 
         })*/
 
-        edit2(teks, 'Berhasil menghapus semua sampah')
+        m.reply('Berhasil menghapus semua sampah')
 
         await filteredArray.forEach(function (file) {
 

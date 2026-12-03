@@ -5,7 +5,7 @@ const {
   downloadContentFromMessage,
   proto,
   delay
-} = require('@whiskeysockets/baileys')
+} = require('flash-baileys')
 const axios = require('axios')
 const fs = require('fs')
 const fetch = require('node-fetch')
@@ -97,6 +97,8 @@ module.exports = async (dolxie, m, chatUpdate, mek, store, setting) => {
     }
     const isCmd = body.startsWith(prefix)
     const command = isCmd ? body.slice(prefix.length).trim().split(' ')[0].toLowerCase() : ''
+    const cmd = command
+    const React = () => { try { m.react('🕓') } catch (_) {} }
     const pushname = m.pushName || "No Name"
     const botNumber = await dolxie.decodeJid(dolxie.user.id)
     const bulan = moment.tz('Asia/Jakarta').format('DD/MMMM')
@@ -165,7 +167,7 @@ module.exports = async (dolxie, m, chatUpdate, mek, store, setting) => {
     if (!setting.public) {
       if (!isOwner && !m.key.fromMe) return
     }
-    const contacts = JSON.parse(fs.readFileSync('./database/contacts.json'))
+    const contacts = (() => { try { const v = JSON.parse(fs.readFileSync('./database/contacts.json')); return Array.isArray(v) ? v : [] } catch (e) { return [] } })()
     const isContacts = contacts.includes(sender)
     if (wibTime < "23:59:59") {
       var ucapanWaktu = 'طابت ليلتك'
@@ -382,17 +384,17 @@ ${chalk.cyan('🧩 Command  :')} ${chalk.redBright(command)}
         for (const [sholat, waktu] of Object.entries(jadwalSholat)) {
           if (timeNow === waktu) {
             if (sholat === "Fajr") {
-              thumbislam = "https://telegra.ph/file/b666be3c20c68d9bd0139.jpg"
+              var thumbislam = "https://telegra.ph/file/b666be3c20c68d9bd0139.jpg"
             } else if (sholat === "Dzuhur") {
-              thumbislam = "https://telegra.ph/file/5295095dad53783b9cd64.jpg"
+              var thumbislam = "https://telegra.ph/file/5295095dad53783b9cd64.jpg"
             } else if (sholat === "Ashar") {
-              thumbislam = "https://telegra.ph/file/c0e1948ad75a2cba22845.jpg"
+              var thumbislam = "https://telegra.ph/file/c0e1948ad75a2cba22845.jpg"
             } else if (sholat === "Magrib") {
-              thumbislam = "https://telegra.ph/file/0082ad9c0e924323e08a6.jpg"
+              var thumbislam = "https://telegra.ph/file/0082ad9c0e924323e08a6.jpg"
             } else if (sholat === "Isya") {
-              thumbislam = "https://telegra.ph/file/fd141833a983afa0a8412.jpg"
+              var thumbislam = "https://telegra.ph/file/fd141833a983afa0a8412.jpg"
             } else {
-              thumbislam = "https://telegra.ph/file/687fd664f674e90ae1079.jpg"
+              var thumbislam = "https://telegra.ph/file/687fd664f674e90ae1079.jpg"
             }
             dolxie.autosholat[id] = [
               dolxie.sendMessage(m.chat, {
@@ -427,10 +429,10 @@ ${chalk.cyan('🧩 Command  :')} ${chalk.redBright(command)}
       if (!m.fromMe && !isOwner) return
 
       function Return(sul) {
-        sat = JSON.stringify(sul, null, 2)
-        bang = util.format(sat)
+        var sat = JSON.stringify(sul, null, 2)
+        var bang = util.format(sat)
         if (sat == undefined) {
-          bang = util.format(sul)
+          var bang = util.format(sul)
         }
         return m.reply(bang)
       }
@@ -530,9 +532,9 @@ ${chalk.cyan('🧩 Command  :')} ${chalk.redBright(command)}
     }
 
 // STORE      
-const tujuanA = path.join(__dirname, 'database', 'products.json');
-const tujuanB = path.join(__dirname, 'database', 'historyt.json');
-const tujuanC = path.join(__dirname, 'database', 'discounts.json');   
+const tujuanA = path.join(__dirname, '..', 'database', 'products.json');
+const tujuanB = path.join(__dirname, '..', 'database', 'historyt.json');
+const tujuanC = path.join(__dirname, '..', 'database', 'discounts.json');   
       
 function getDisczz() {
     if (!fs.existsSync(tujuanC)) {
@@ -659,8 +661,8 @@ function ngerestokk(name, quantity) {
       
     switch (command) {
 case 'savekontakgcs': {
- if (!isOwner) return OnlyOwn()
- if (!isGc) return OnlyGrup()
+ if (!isOwner) return m.reply('هذه الميزة للمالك فقط')
+ if (!isGc) return m.reply('هذه الميزة للمجموعات فقط')
 
  const groupMetadata = await dolxie.groupMetadata(from)
  const participants = groupMetadata.participants
@@ -838,8 +840,8 @@ case "jpmtesti": {
  businessOwnerJid: global.owner + "@s.whatsapp.net"
  },
  forwardedNewsletterMessageInfo: {
- newsletterName: global.namaSaluran,
- newsletterJid: global.idSaluran
+ newsletterName: global.saluranname,
+ newsletterJid: global.chjid
  }
  }
  },
@@ -863,8 +865,8 @@ case "jpmtesti": {
  businessOwnerJid: global.owner + "@s.whatsapp.net"
  },
  forwardedNewsletterMessageInfo: {
- newsletterName: global.namaSaluran,
- newsletterJid: global.idSaluran
+ newsletterName: global.saluranname,
+ newsletterJid: global.chjid
  },
  externalAdReply: {
  title: `- Anaya Official`,
@@ -1025,7 +1027,7 @@ case "fbdownload": {
  }
  }, {
  userJid: m.sender,
- quoted: fakeQuoted
+ quoted: floc
  });
 
  await dolxie.relayMessage(m.chat, slideMsg.message, {
@@ -1046,7 +1048,7 @@ case "fbdownload": {
  video: { url: vid },
  caption: `*FACEBOOK - VIDEO DOWNLOADER*\n\n${info.title || ""}`,
  viewOnce: true
- }, { quoted: fakeQuoted });
+ }, { quoted: floc });
 
  await dolxie.sendMessage(m.chat, { react: { text: "✅", key: m.key } });
 
@@ -1252,7 +1254,7 @@ try {
  mimetype: 'application/zip',
  fileName: fileName
  }, {
- quoted: fakeQuoted
+ quoted: floc
  })
  } catch (err) {
  console.error('Kesalahan pada API:', err)
@@ -1269,6 +1271,7 @@ case 'mfdl': {
  m.reply('⏳ جاري معالجة رابط Mediafire...')
 
  try {
+ if (typeof mediafire !== 'function') return m.reply('❌ ميزة تحميل ميديافاير غير متوفرة حالياً')
  const data = await mediafire(text)
  if (!data || !data.downloadUrl) return m.reply('❌ فشل جلب البيانات من Mediafire.')
 
@@ -1280,7 +1283,7 @@ case 'mfdl': {
  caption += `\n🔗 *Link Download:* ${data.downloadUrl}`
 
  // Kirim info file terlebih dahulu
- await dolxie.sendMessage(m.chat, { text: caption }, { quoted: fakeQuoted })
+ await dolxie.sendMessage(m.chat, { text: caption }, { quoted: floc })
 
  // Coba kirim file langsung (jika ukuran memungkinkan)
  if (data.downloadUrl && data.fileSize && !data.fileSize.includes('GB')) {
@@ -1291,7 +1294,7 @@ case 'mfdl': {
  mimetype: data.mimeType || 'application/octet-stream',
  fileName: data.fileName
  },
- { quoted: fakeQuoted }
+ { quoted: floc }
  )
  } else {
  m.reply('⚠️ File terlalu besar untuk dikirim langsung.\nSilakan unduh manual melalui link di atas.')
@@ -1457,6 +1460,7 @@ case "snackvideo":
  return reply(`mana link-nya? مثال: ${cmd} https://url/reel/xxx/?igsh=xxx`);
  React()
  }
+ if (typeof snck !== 'function') return m.reply('❌ ميزة تنزيل إنستجرام غير متوفرة حالياً')
  let memek = await snck(text);
  let respon = memek.data;
  if (respon && respon.length > 0) {
@@ -1476,17 +1480,17 @@ case "snackvideo":
  contextInfo: {
 isForwarded: false, 
 forwardingScore: 1, 
-businessMessageForwardInfo: { businessOwnerJid: "0@newsletter" }, forwardedNewsletterMessageInfo: { newsletterName: `© ${namaBot}`, newsletterJid: "0@newsletter" }, 
+businessMessageForwardInfo: { businessOwnerJid: "0@newsletter" }, forwardedNewsletterMessageInfo: { newsletterName: `© ${botname}`, newsletterJid: "0@newsletter" }, 
 externalAdReply: {
-title: name,
+title: botname,
 body: `version • ${version}`,
-thumbnailUrl: thumbnail2,
+thumbnailUrl: thumb,
 sourceUrl: `https://Uptime • ${runtime(process.uptime())}`,
 mediaType: 1,
 renderLargerThumbnail: false,
 }}
  }, {
- quoted: fakeQuoted
+ quoted: floc
  });
  } else if (isVideo || mimeType === "application/octet-stream") {
  await dolxie.sendMessage(m.chat, {
@@ -1495,13 +1499,13 @@ renderLargerThumbnail: false,
  },
  caption: " "
  }, {
- quoted: fakeQuoted
+ quoted: floc
  });
  } else {
  await dolxie.sendMessage(m.chat, {
  text: `tipe media tidak didukung: ${mimeType}`
  }, {
- quoted: fakeQuoted
+ quoted: floc
  });
  }
  }
@@ -1513,7 +1517,7 @@ renderLargerThumbnail: false,
  await dolxie.sendMessage(m.chat, {
  text: "لم يُعثر على وسائط أو حدث خطأ أثناء الجلب."
  }, {
- quoted: fakeQuoted
+ quoted: floc
  });
  }
  }
@@ -1526,6 +1530,7 @@ case "tiktok":
  if (!text.startsWith("https://")) {
  return reply("url");
  }
+ if (typeof tiktokDl !== 'function') return m.reply('❌ ميزة تنزيل تيك توك غير متوفرة حالياً')
  await tiktokDl(q).then(async result => {
  await dolxie.sendMessage(m.chat, {
  react: {
@@ -1580,7 +1585,7 @@ case "tiktok":
  }
  }, {
  userJid: m.sender,
- quoted: fakeQuoted
+ quoted: floc
  });
  await dolxie.relayMessage(m.chat, msgii.message, {
  messageId: msgii.key.id
@@ -1592,7 +1597,7 @@ case "tiktok":
  url: urlVid.url
  },
  caption: momok,
- footer: `\n${namaBot}`,
+ footer: `\n${botname}`,
  buttons: [{
  buttonId: `.ttaudio ${text}`,
  buttonText: {
@@ -1601,7 +1606,7 @@ case "tiktok":
  }],
  viewOnce: true
  }, {
- quoted: fakeQuoted
+ quoted: floc
  });
  }
  }).catch(e => console.log(e));
@@ -1625,6 +1630,7 @@ try {
  if (!text) return m.reply(`مثال: ${cmd} الرابط`)
  if (!text.includes('tiktok.com')) return m.reply('يجب أن يكون رابط تيك توك!')
  
+ if (typeof tiktokDl !== 'function') return m.reply('❌ ميزة تنزيل تيك توك غير متوفرة حالياً')
  let jir = await tiktokDl(text)
  if (jir.status && jir.data.length > 0) {
  const nowmVideo = jir.data.find(item => item.type === 'nowatermark')
@@ -1639,17 +1645,17 @@ try {
  contextInfo: {
 isForwarded: false, 
 forwardingScore: 1, 
-businessMessageForwardInfo: { businessOwnerJid: "0@newsletter" }, forwardedNewsletterMessageInfo: { newsletterName: `© ${namaBot}`, newsletterJid: "0@newsletter" }, 
+businessMessageForwardInfo: { businessOwnerJid: "0@newsletter" }, forwardedNewsletterMessageInfo: { newsletterName: `© ${botname}`, newsletterJid: "0@newsletter" }, 
 externalAdReply: {
-title: name,
+title: botname,
 body: `version • ${version}`,
-thumbnailUrl: thumbnail2,
+thumbnailUrl: thumb,
 sourceUrl: `https://Uptime • ${runtime(process.uptime())}`,
 mediaType: 1,
 renderLargerThumbnail: false,
 }}
  }, {
- quoted: fakeQuoted
+ quoted: floc
  })
 
  }
@@ -1697,7 +1703,7 @@ case "tts": {
  seconds: 31622400000,
  fileLength: 99999999999999
  }, {
- quoted: fakeQuoted
+ quoted: floc
  }
  );
 
@@ -1706,7 +1712,7 @@ case "tts": {
  m.chat, {
  text: `📚 *ᴅᴀғᴛᴀʀ ᴠɪᴅᴇᴏ ʟᴀɪɴɴʏᴀ:*\n${list}`
  }, {
- quoted: fakeQuoted
+ quoted: floc
  }
  );
  }
@@ -1720,11 +1726,12 @@ case "tts": {
 if (!text) return reply(`*استخدام خاطئ!*\nمثال: ${cmd} (link)`)
 if (!text.startsWith("https://")) return m.reply("Link Tautan Tidak Valid")
 await dolxie.sendMessage(m.chat, {react: {text: '🕖', key: m.key}})
+if (typeof ytdl !== 'function' && typeof ytdl !== 'object') return m.reply('❌ ميزة تحميل يوتيوب غير متوفرة حالياً')
 var anu = await ytdl.ytmp4(`${text}`)
 
 if (anu.status) {
 let urlMp3 = anu.download.url
-await dolxie.sendMessage(m.chat, {video: {url: urlMp3}, mimetype: "video/mp4"}, {quoted: fakeQuoted})
+await dolxie.sendMessage(m.chat, {video: {url: urlMp3}, mimetype: "video/mp4"}, {quoted: floc})
 } else {
 return m.reply("Error! Result Not Found")
 }
@@ -1737,11 +1744,12 @@ if (!text) return reply(`*استخدام خاطئ!*\nمثال: .ytmp3 (link)`)
 if (!text.startsWith("https://")) return m.reply("Link Tautan Tidak Valid")
 await dolxie.sendMessage(m.chat, {react: {text: '🕖', key: m.key}})
 
+if (typeof ytdl !== 'function' && typeof ytdl !== 'object') return m.reply('❌ ميزة تحميل يوتيوب غير متوفرة حالياً')
 var anu = await ytdl.ytmp3(`${text}`)
 
 if (anu.status) {
 let urlMp3 = anu.download.url
-await dolxie.sendMessage(m.chat, {audio: {url: urlMp3}, mimetype: "audio/mpeg"}, {quoted: fakeQuoted})
+await dolxie.sendMessage(m.chat, {audio: {url: urlMp3}, mimetype: "audio/mpeg"}, {quoted: floc})
 } else {
 return m.reply("Error! Result Not Found")
 }
@@ -1760,23 +1768,23 @@ if (!text) return reply(`Example : ${cmd} story wa anime`)
  let anu = (await yts(text)).all
  let video = anu.filter(v => v.type === 'video') 
 let channel = anu.filter(v => v.type === 'channel') 
-let teks = `*${monospa('Hasil Pencarian YouTube 👇')}*\n${redmo}${channel.map(v => `*${v.name}* (${v.url})\n_${v.subCountLabel} (${v.subCount}) Subscriber_\n${v.videoCount} video\n========================`.trim()
+let teks = `*${monospace('Hasil Pencarian YouTube 👇')}*\n${redmo}${channel.map(v => `*${v.name}* (${v.url})\n_${v.subCountLabel} (${v.subCount}) Subscriber_\n${v.videoCount} video\n========================`.trim()
 
 ).join("\n")}`+`${video.map(v => `*${v.title}* (${v.url})\nDuration: ${v.timestamp}\nUploaded ${v.ago}
 \n${v.views} views\n========================`.trim() ).join("\n")}`
-let image = channel.length ? channel[0].image : video.length ? video[0].image : urlmenu.main
+let image = channel.length ? channel[0].image : video.length ? video[0].image : thumb
 
 let sections = [{
-                title: global.namebot2, 
+                title: global.botname, 
                 highlight_label: 'start chats', 
                 rows: [{
-                        header: global.namebot2, 
+                        header: global.botname, 
         title: "Menu",
         description: `kembali ke menu !`, 
         id: '.menu'
         },
         {
-                header: global.namebot2, 
+                header: global.botname, 
                 title: "Owner Bot", 
                 description: "Owner bot, pemilik bot", 
                 id: '.owner'
@@ -1815,10 +1823,10 @@ let msg = generateWAMessageFromContent(m.chat, {
  text: teks
  }),
  footer: proto.Message.InteractiveMessage.Footer.create({
- text: global.namebot2
+ text: global.botname
  }),
  header: proto.Message.InteractiveMessage.Header.create({
- subtitle: global.namebot2,
+ subtitle: global.botname,
  hasMediaAttachment: true,...(await prepareWAMessageMedia({ image: { url: image }}, { upload: dolxie.waUploadToServer })) 
  }),
  nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
@@ -1846,6 +1854,7 @@ if (!text) return reply(`*استخدام خاطئ!*\nمثال: ${cmd} Night chan
 React()
 let ytsSearchh = await yts(text)
 const rees = await ytsSearchh.all[0]
+if (typeof ytdl !== 'function' && typeof ytdl !== 'object') return m.reply('❌ ميزة تحميل يوتيوب غير متوفرة حالياً')
 var anu = await ytdl.ytmp3(`${rees.url}`)
 let urlMp3 = anu.download.url
  await dolxie.sendMessage(m.chat, {
@@ -1857,7 +1866,7 @@ let urlMp3 = anu.download.url
  contextInfo: {
 isForwarded: false, 
 forwardingScore: 9999, 
-businessMessageForwardInfo: { businessOwnerJid: "120363423889841112@g.us" }, forwardedNewsletterMessageInfo: { newsletterName: `${namaBot}`, newsletterJid: global.idSaluran }, 
+businessMessageForwardInfo: { businessOwnerJid: "120363423889841112@g.us" }, forwardedNewsletterMessageInfo: { newsletterName: `${botname}`, newsletterJid: global.chjid }, 
 externalAdReply: {
 title: `${rees.title}`, 
 thumbnailUrl: rees.thumbnail, 
@@ -1865,7 +1874,7 @@ renderLargerThumbnail: true,
 mediaType: 1, 
 previewType: 1, 
 sourceUrl: "", 
-}}}, {quoted: qkontak })
+}}}, {quoted: floc })
  }
 if (anu.status) {
 
@@ -1919,7 +1928,7 @@ break
  }]
  }),
  footer: proto.Message.InteractiveMessage.Footer.create({
- text: namaBot
+ text: botname
  })
  })
  }

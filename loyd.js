@@ -48,15 +48,13 @@ const {
 
   prepareWAMessageMedia,
 
-  InteractiveMessage,
-
   jidDecode,
 
   proto,
 
   delay
 
-} = require('@whiskeysockets/baileys')
+} = require('flash-baileys')
 
 const axios    = require('axios')
 
@@ -90,7 +88,7 @@ const { exec, execSync, spawn } = require('child_process')
 
 const { tmpdir } = require('os')
 
-const { proto: protoWA, getContentType } = require('@whiskeysockets/baileys')
+const { proto: protoWA, getContentType } = require('flash-baileys')
 
 const util = require('util')
 
@@ -245,10 +243,10 @@ global.PaiCode      = "LOYDBOT1"
 //    Put your number or any value like "true"
 //    مثال / Example: "966501234567"  أو / or  "true"
 //
-global.codeNumber   = ""              // 🔑 Pairing Code
-global.qrNumber     = ""              // 📷 QR Code
+global.codeNumber   = process.env.CODE_NUMBER || ""              // 🔑 Pairing Code
+global.qrNumber     = process.env.QR_NUMBER   || ""              // 📷 QR Code
 
-global.sessionName  = "loydsession"
+global.sessionName  = process.env.SESSION_NAME || "loydsession"
 
 global.botname      = "𝐋𝐎𝐘𝐃"
 
@@ -295,6 +293,15 @@ global.filename     = "🐦 حد جيعان مثلي؟"
 global.sch          = "https://whatsapp.com/channel/0029Vb6kG3s0AgW2lYD8ad1L"
 
 global.sgc          = ""
+
+// بيانات الدفع (اتركها فارغة لتعطيلها)
+global.qris         = process.env.QRIS    || ""
+global.dana         = process.env.DANA    || ""
+global.adana        = process.env.ADANA   || ""
+global.gopay        = process.env.GOPAY   || ""
+global.agopay       = process.env.AGOPAY  || ""
+global.ovo          = process.env.OVO     || ""
+global.aovo         = process.env.AOVO    || ""
 
 global.thumb        = "https://files.catbox.moe/lgrhj3.jpg"
 
@@ -1261,7 +1268,7 @@ async function setupHandler(loyd, store) {
 
     let data = Buffer.isBuffer(PATH) ? PATH
 
-      : /^data:.*?\/.*?;base64,/i.test(PATH) ? Buffer.from(PATH.split`,`[1], 'base64')
+      : /^data:.*?\/.*?;base64,/i.test(PATH) ? Buffer.from(PATH.split(',')[1], 'base64')
 
       : /^https?:\/\//.test(PATH) ? await (res = await fetch(PATH)).buffer()
 
@@ -1357,13 +1364,41 @@ async function setupHandler(loyd, store) {
 
     let buffer = Buffer.isBuffer(path) ? path
 
-      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split`,`[1], 'base64')
+      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split(',')[1], 'base64')
 
       : /^https?:\/\//.test(path) ? await (await fetch(path)).buffer()
 
       : fs.existsSync(path) ? fs.readFileSync(path) : Buffer.alloc(0)
 
     return await loyd.sendMessage(jid, { image: buffer, caption, ...options }, { quoted })
+
+  }
+
+  loyd.sendMedia = async (jid, media, mediatype = 'file', caption = '', quoted = '', options = {}) => {
+
+    const buffer = Buffer.isBuffer(media) ? media
+
+      : /^data:.*?\/.*?;base64,/i.test(media) ? Buffer.from(media.split(',')[1], 'base64')
+
+      : /^https?:\/\//.test(media) ? await (await fetch(media)).buffer()
+
+      : fs.existsSync(media) ? fs.readFileSync(media) : Buffer.alloc(0)
+
+    const type = await FileType.fromBuffer(buffer) || { mime: 'application/octet-stream', ext: 'bin' }
+
+    const mtype = mediatype === 'file' || mediatype === 'auto'
+
+      ? /^image\//.test(type.mime) ? 'image'
+
+        : /^video\//.test(type.mime) ? 'video'
+
+        : /^audio\//.test(type.mime) ? 'audio'
+
+        : 'document'
+
+      : mediatype
+
+    return loyd.sendMessage(jid, { [mtype]: buffer, caption, mimetype: type.mime, fileName: `file.${type.ext}`, ...options }, { quoted })
 
   }
 
@@ -1411,7 +1446,7 @@ async function setupHandler(loyd, store) {
 
     let buffer = Buffer.isBuffer(path) ? path
 
-      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split`,`[1], 'base64')
+      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split(',')[1], 'base64')
 
       : /^https?:\/\//.test(path) ? await (await fetch(path)).buffer()
 
@@ -1425,7 +1460,7 @@ async function setupHandler(loyd, store) {
 
     let buffer = Buffer.isBuffer(path) ? path
 
-      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split`,`[1], 'base64')
+      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split(',')[1], 'base64')
 
       : /^https?:\/\//.test(path) ? await (await fetch(path)).buffer()
 
@@ -1439,7 +1474,7 @@ async function setupHandler(loyd, store) {
 
     let buff = Buffer.isBuffer(path) ? path
 
-      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split`,`[1], 'base64')
+      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split(',')[1], 'base64')
 
       : /^https?:\/\//.test(path) ? await getBuffer(path)
 
@@ -1461,7 +1496,7 @@ async function setupHandler(loyd, store) {
 
     let buff = Buffer.isBuffer(path) ? path
 
-      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split`,`[1], 'base64')
+      : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split(',')[1], 'base64')
 
       : /^https?:\/\//.test(path) ? await getBuffer(path)
 
@@ -1744,6 +1779,15 @@ async function loadPlugins(loyd, m, chatUpdate, mek, store, setting) {
     if (!files.includes(k)) _pluginCache.delete(k)
   }
 
+  // تسجيل أوامر البلاغن في global.help (للـ autotyping والسجلّات)
+  if (!Array.isArray(global.help)) global.help = []
+  for (const { plugin } of plugins) {
+    if (!Array.isArray(plugin && plugin.command)) continue
+    for (const c of plugin.command) {
+      if (typeof c === 'string' && !global.help.includes(c.toLowerCase())) global.help.push(c.toLowerCase())
+    }
+  }
+
   // ── حساب صلاحيات المستخدم (مع cache لـ owner.json) ─────────
   const _now = Date.now()
   if (!_ownerCache || _now - _ownerCacheTime > _OWNER_CACHE_TTL) {
@@ -2024,19 +2068,19 @@ async function startBot() {
 
   // Settings file (from lib/settings.json compat)
 
-  let setting = libSettings
+  const defaultSetting = { public: true, multiprefix: false, autoread: false, autotyping: false, warnCount: 3 }
+
+  let setting = { ...defaultSetting, ...libSettings }
 
   const settingPath = './database/settings.json'
 
   if (fs.existsSync(settingPath)) {
 
-    try { setting = { ...libSettings, ...JSON.parse(fs.readFileSync(settingPath)) } } catch(_) {}
+    try { setting = { ...setting, ...JSON.parse(fs.readFileSync(settingPath)) } } catch(_) {}
 
   } else {
 
-    fs.writeFileSync(settingPath, JSON.stringify({ public: true, multiprefix: false, autoread: false, autotyping: false, warnCount: 3 }, null, 2))
-
-    setting = { public: true, multiprefix: false, autoread: false, autotyping: false, warnCount: 3 }
+    fs.writeFileSync(settingPath, JSON.stringify(setting, null, 2))
 
   }
 
@@ -2265,6 +2309,11 @@ async function startBot() {
 
     const jam = moment(Date.now()).tz('Asia/Jakarta').locale('id').format('HH:mm')
 
+    if (qr && _loginMethod === 'qr' && !state.creds.registered) {
+      try { require('qrcode-terminal').generate(qr, { small: true }) }
+      catch (_) { console.log(qr) }
+    }
+
     if (connection === "close") {
 
       let reason = lastDisconnect?.error?.output?.statusCode || lastDisconnect?.error?.statusCode
@@ -2305,6 +2354,8 @@ async function startBot() {
 
 module.exports = {
 
+  startBot, _loadPlugin, _esmToCjs, loadPlugins,
+
   smsg, getBuffer, fetchJson, sleep, isUrl, pickRandom, monospace,
 
   randomKarakter, randomNomor, toRupiah, toDolar, FileSize, resize,
@@ -2319,7 +2370,7 @@ module.exports = {
 
 }
 
-startBot()
+if (require.main === module) startBot()
 
 let file = require.resolve(__filename)
 
