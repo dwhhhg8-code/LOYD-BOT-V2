@@ -4,7 +4,7 @@ const {
   proto,
   generateWAMessageFromContent,
   generateWAMessageContent
-} = (await import('@whiskeysockets/baileys')).default
+} = (await import('flash-baileys')).default
 
 const handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) {

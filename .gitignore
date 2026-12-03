@@ -1,0 +1,15 @@
+node_modules/
+package-lock.json
+loydsession/
+session/
+*.log
+
+database/database.json
+database/settings.json
+database/products.json
+database/discounts.json
+database/historyt.json
+database/store.json
+database/owner.json
+database/reseller.json
+database/warnings.json

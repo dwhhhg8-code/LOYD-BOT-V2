@@ -5,7 +5,7 @@ const {
   downloadContentFromMessage,
   proto,
   delay
-} = require('@whiskeysockets/baileys')
+} = require('flash-baileys')
 const axios = require('axios')
 const fs = require('fs')
 const fetch = require('node-fetch')
@@ -76,6 +76,7 @@ module.exports = async (dolxie, m, chatUpdate, mek, store, setting) => {
     }
     const isCmd = body.startsWith(prefix)
     const command = isCmd ? body.slice(prefix.length).trim().split(' ')[0].toLowerCase() : ''
+    const cmd = command
     const pushname = m.pushName || "No Name"
     const botNumber = await dolxie.decodeJid(dolxie.user.id)
     const bulan = moment.tz('Asia/Jakarta').format('DD/MMMM')
@@ -144,7 +145,7 @@ module.exports = async (dolxie, m, chatUpdate, mek, store, setting) => {
     if (!setting.public) {
       if (!isOwner && !m.key.fromMe) return
     }
-    const contacts = JSON.parse(fs.readFileSync('./database/contacts.json'))
+    const contacts = (() => { try { const v = JSON.parse(fs.readFileSync('./database/contacts.json')); return Array.isArray(v) ? v : [] } catch (e) { return [] } })()
     const isContacts = contacts.includes(sender)
     if (wibTime < "23:59:59") {
       var ucapanWaktu = 'طابت ليلتك'
@@ -361,17 +362,17 @@ ${chalk.cyan('🧩 Command  :')} ${chalk.redBright(command)}
         for (const [sholat, waktu] of Object.entries(jadwalSholat)) {
           if (timeNow === waktu) {
             if (sholat === "Fajr") {
-              thumbislam = "https://telegra.ph/file/b666be3c20c68d9bd0139.jpg"
+              var thumbislam = "https://telegra.ph/file/b666be3c20c68d9bd0139.jpg"
             } else if (sholat === "Dzuhur") {
-              thumbislam = "https://telegra.ph/file/5295095dad53783b9cd64.jpg"
+              var thumbislam = "https://telegra.ph/file/5295095dad53783b9cd64.jpg"
             } else if (sholat === "Ashar") {
-              thumbislam = "https://telegra.ph/file/c0e1948ad75a2cba22845.jpg"
+              var thumbislam = "https://telegra.ph/file/c0e1948ad75a2cba22845.jpg"
             } else if (sholat === "Magrib") {
-              thumbislam = "https://telegra.ph/file/0082ad9c0e924323e08a6.jpg"
+              var thumbislam = "https://telegra.ph/file/0082ad9c0e924323e08a6.jpg"
             } else if (sholat === "Isya") {
-              thumbislam = "https://telegra.ph/file/fd141833a983afa0a8412.jpg"
+              var thumbislam = "https://telegra.ph/file/fd141833a983afa0a8412.jpg"
             } else {
-              thumbislam = "https://telegra.ph/file/687fd664f674e90ae1079.jpg"
+              var thumbislam = "https://telegra.ph/file/687fd664f674e90ae1079.jpg"
             }
             dolxie.autosholat[id] = [
               dolxie.sendMessage(m.chat, {
@@ -406,10 +407,10 @@ ${chalk.cyan('🧩 Command  :')} ${chalk.redBright(command)}
       if (!m.fromMe && !isOwner) return
 
       function Return(sul) {
-        sat = JSON.stringify(sul, null, 2)
-        bang = util.format(sat)
+        var sat = JSON.stringify(sul, null, 2)
+        var bang = util.format(sat)
         if (sat == undefined) {
-          bang = util.format(sul)
+          var bang = util.format(sul)
         }
         return m.reply(bang)
       }
@@ -509,9 +510,9 @@ ${chalk.cyan('🧩 Command  :')} ${chalk.redBright(command)}
     }
 
 // STORE      
-const tujuanA = path.join(__dirname, 'database', 'products.json');
-const tujuanB = path.join(__dirname, 'database', 'historyt.json');
-const tujuanC = path.join(__dirname, 'database', 'discounts.json');   
+const tujuanA = path.join(__dirname, '..', 'database', 'products.json');
+const tujuanB = path.join(__dirname, '..', 'database', 'historyt.json');
+const tujuanC = path.join(__dirname, '..', 'database', 'discounts.json');   
       
 function getDisczz() {
     if (!fs.existsSync(tujuanC)) {
@@ -955,7 +956,8 @@ case "glitchtext":
  if (/lighteffects/.test(command)) {
  link = "https://en.ephoto360.com/create-light-effects-green-neon-online-429.html";
  }
- let haldwhd = await ephoto(link, q);
+ if (typeof ephoto !== 'function') return m.reply('❌ ميزة الصور (ephoto) غير متوفرة حالياً')
+    let haldwhd = await ephoto(link, q);
  dolxie.sendMessage(m.chat, {
  image: {
  url: haldwhd

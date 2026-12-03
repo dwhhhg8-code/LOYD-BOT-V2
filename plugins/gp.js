@@ -1,7 +1,6 @@
 import fs from 'fs'
 import path from 'path';
 
-const exec = promisify(_exec).bind(cp);
 const basePath = 'plugins';
 
 let displayFileContent = async (filename) => {
