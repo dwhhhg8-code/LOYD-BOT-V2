@@ -19,7 +19,7 @@ const handler = async (m, { conn, text, usedPrefix, command }) => {
                 forwardingScore: 999,
                 forwardedNewsletterMessageInfo: {
                     newsletterJid: '120363402804601196@newsletter',
-                    newsletterName: '𓏲ׄ 𝐋𝐎𝐘𝐃⏤͟͟͞͞🪻 ָ ۫𝐒𝐎𝐋𝐎 ࣪𖥔',
+                    newsletterName: '꒰ 🕷️ 𝑺𝒑𝒊𝒅𝒆𝒓 ꒱',
                     serverMessageId: 127
                 }
             }

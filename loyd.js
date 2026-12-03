@@ -163,7 +163,7 @@ async function printMessage(m, conn = { user: {} }) {
     const mtype = _formatMtype(m)
 
     const botNum  = conn.user?.jid?.replace('@s.whatsapp.net', '') || ''
-    const botName = conn.user?.name || '𝐋𝐎𝐘𝐃'
+    const botName = conn.user?.name || '𝑺𝒑𝒊𝒅𝒆𝒓'
 
     let userDb = null
     try { userDb = global.db?.data?.users?.[m.sender] } catch {}
@@ -171,7 +171,7 @@ async function printMessage(m, conn = { user: {} }) {
     const line = chalk.hex('#9B59B6')('━'.repeat(48))
 
     let output = `\n${line}\n`
-    output += `${chalk.bgHex('#9B59B6').white.bold(' 𝐋𝐎𝐘𝐃 𝐁𝐎𝐓 ')} ${chalk.gray(time)}  ${chalk.hex('#9B59B6')(`+${botNum} ~${botName}`)}\n\n`
+    output += `${chalk.bgHex('#9B59B6').white.bold(' 🕷️ 𝐒𝐏𝐈𝐃𝐄𝐑 ')} ${chalk.gray(time)}  ${chalk.hex('#9B59B6')(`+${botNum} ~${botName}`)}\n\n`
     output += `${chalk.hex('#F1C40F')('👤 Sender   :')} ${chalk.white(senderLabel)}\n`
     output += `${chalk.hex('#F1C40F')('💬 Type     :')} ${chalk.white(mtype)}  ${chalk.gray(`[${size}]`)}\n`
     output += `${chalk.hex('#F1C40F')('📍 Chat     :')} ${chatInfo.label} ${chatInfo.detail}\n`
@@ -229,7 +229,7 @@ let _waVersion = null                 // cache لـ WA version
 
 global.pairing      = false            // false = pairing code | true = scan QR
 
-global.PaiCode      = "LOYDBOT1"
+global.PaiCode      = "SPIDERBOT"
 
 // ─── LOGIN SETTINGS ───────────────────────────────────────────
 // اختر طريقة واحدة فقط للتسجيل — اترك الثانية فارغة
@@ -248,13 +248,13 @@ global.qrNumber     = process.env.QR_NUMBER   || ""              // 📷 QR Code
 
 global.sessionName  = process.env.SESSION_NAME || "loydsession"
 
-global.botname      = process.env.BOT_NAME     || "𝐋𝐎𝐘𝐃"
+global.botname      = process.env.BOT_NAME     || "𝑺𝒑𝒊𝒅𝒆𝒓"
 
-global.ownername    = process.env.OWNER_NAME   || "مطور البوت"
+global.ownername    = process.env.OWNER_NAME   || "𝖍𝖆𝖎𝖙𝖍𝖆𝖒"
 
 // OwnerCompat: يشتغل كـ string مع البلاغن القديمة وكـ array مع الجديدة
 ;(() => {
-  const num  = process.env.OWNER_NUMBER || "4917672339436"
+  const num  = process.env.OWNER_NUMBER || "201125166486"
   const name = global.ownername || "Owner"
   class OwnerCompat extends Array {
     constructor() { super(); this.push([num, name, true]); this._s = num }
@@ -268,29 +268,29 @@ global.ownername    = process.env.OWNER_NAME   || "مطور البوت"
   global.owner = new OwnerCompat()
 })()
 
-global.botNumber    = process.env.OWNER_NUMBER || "4917672339436"
+global.botNumber    = process.env.OWNER_NUMBER || "201125166486"
 
-global.suittag      = process.env.OWNER_NUMBER || "4917672339436"  // رقم المالك لاستقبال الاقتراحات والبلاغات
+global.suittag      = process.env.OWNER_NUMBER || "201125166486"  // رقم المالك لاستقبال الاقتراحات والبلاغات
 
 global.version      = pack.version
 
-global.packname     = process.env.PACK_NAME    || "𝐋 𝐎 𝐘 𝐃"
+global.packname     = process.env.PACK_NAME    || "spider"
 
-global.author       = process.env.AUTHOR       || "..."
+global.author       = process.env.AUTHOR       || "𝖍𝖆𝖎𝖙𝖍𝖆𝖒"
 
-global.wm           = process.env.WATERMARK    || "𝐋𝐎𝐘𝐃"
+global.wm           = process.env.WATERMARK    || "𝑺𝒑𝒊𝒅𝒆𝒓"
 
-global.chjid        = process.env.CHANNEL_ID   || "120363402804601196@newsletter"
+global.chjid        = process.env.CHANNEL_ID   || "120363410090342500@newsletter"
 
-global.gcjid        = process.env.CHANNEL_ID   || "120363402804601196@newsletter"
+global.gcjid        = process.env.CHANNEL_ID   || "120363410090342500@newsletter"
 
-global.idch         = process.env.CHANNEL_ID   || "120363402804601196@newsletter"
+global.idch         = process.env.CHANNEL_ID   || "120363410090342500@newsletter"
 
-global.saluranname  = process.env.CHANNEL_NAME || "𝐋𝐎𝐘𝐃"
+global.saluranname  = process.env.CHANNEL_NAME || "🕷️ 𝐒𝐩𝐢𝐝𝐞𝐫 🕷️"
 
-global.filename     = process.env.FOOTER       || "🐦 حد جيعان مثلي؟"
+global.filename     = process.env.FOOTER       || "🕷️ 𝑺𝒑𝒊𝒅𝒆𝒓"
 
-global.sch          = process.env.CHANNEL_LINK || "https://whatsapp.com/channel/0029Vb6kG3s0AgW2lYD8ad1L"
+global.sch          = process.env.CHANNEL_LINK || "https://whatsapp.com/channel/0029Vb8QIpSJ3juu0VHRyU0v"
 
 global.sgc          = ""
 
@@ -303,12 +303,11 @@ global.agopay       = process.env.AGOPAY  || ""
 global.ovo          = process.env.OVO     || ""
 global.aovo         = process.env.AOVO    || ""
 
-global.thumb        = process.env.BOT_THUMB    || "https://files.catbox.moe/lgrhj3.jpg"
+global.thumb        = process.env.BOT_THUMB    || "https://i.pinimg.com/originals/5b/d6/37/5bd6378ac016bb7a79058427fea61c90.jpg"
 
 // قنوات النشر — كل رسائل البوت تجيء منها
 global.newsletters = [
-  { newsletterJid: '120363402804601196@newsletter', newsletterName: '𓏲ׄ 𝐋𝐎𝐘𝐃⏤͟͟͞͞🪻 ָ ۫𝐒𝐎𝐋𝐎 ࣪𖥔¹' },
-  { newsletterJid: '120363377374711810@newsletter', newsletterName: '𓏲ׄ 𝐋𝐎𝐘𝐃⏤͟͟͞͞🪻 ָ ۫𝐒𝐎𝐋𝐎 ࣪𖥔²' }
+  { newsletterJid: '120363410090342500@newsletter', newsletterName: '꒰ 🕷️ 𝑺𝒑𝒊𝒅𝒆𝒓 ꒱' }
 ]
 
 global.comando = ''
@@ -320,21 +319,21 @@ global.dfail = async (type, m, conn) => {
   const javierImg   = global.thumb
 
   const data = {
-    rowner:   { text: `👑 *وصـول مـقيد*\nالأمر [ *${commandName}* ] مـخصص فـقط لمالك البوت`,            media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
-    owner:    { text: `🛡️ *لـلـمطورين فـقط*\nالأمر [ *${commandName}* ] متاح فقط لا اصحاب المطور`,       media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
-    mods:     { text: `⚔️ *لـلـمراقبين فـقط*\nالأمر [ *${commandName}* ] مـخصص لـلمراقبين الـمفوضين.`,             media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
-    premium:  { text: `💎 *نـظام بـريميوم*\nيـجب أن تـكون مـشتركاً بـريميوم لـاستخدام [ *${commandName}* ].`,      media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
-    group:    { text: `🏰 *لـلـمجموعات فـقط*\nالأمر [ *${commandName}* ] يـعمل حـصرياً داخـل مـجموعات الـشات.`,   media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
-    private:  { text: `👤 *لـلـدردشة الـخاصة فـقط*\nاسـتخدم [ *${commandName}* ] فـي الـخاص لـضمان الـسرية.`,    media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
-    admin:    { text: `🎖️ *لـلـمـشـرفـين فـقـط*\nيـجب أن تـكون مـشرفاً لـتنفيذ [ *${commandName}* ].`,            media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
-    botAdmin: { text: `🤖 *بـوت أدمن مـطلوب*\nيـجب تـرقية الـبوت لـمـشرف لـتنفيذ [ *${commandName}* ].`,         media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
-    restrict: { text: `🚫 *مـيزة مـعطلة*\nهـذه الـميزة مـغلقة حـالياً مـن قـبل الإدارة الـعليا.`,                 media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') }
+    rowner:   { text: `👑 *وصـول مـقيد*\nالأمر [ *${commandName}* ] مـخصص فـقط لمالك البوت`,            media: (process.env.ERROR_VIDEO || 'https://v1.pinimg.com/videos/mc/720p/f7/0a/36/f70a3609006289347ab59b2c781ecfef.mp4') },
+    owner:    { text: `🛡️ *لـلـمطورين فـقط*\nالأمر [ *${commandName}* ] متاح فقط لا اصحاب المطور`,       media: (process.env.ERROR_VIDEO || 'https://v1.pinimg.com/videos/mc/720p/f7/0a/36/f70a3609006289347ab59b2c781ecfef.mp4') },
+    mods:     { text: `⚔️ *لـلـمراقبين فـقط*\nالأمر [ *${commandName}* ] مـخصص لـلمراقبين الـمفوضين.`,             media: (process.env.ERROR_VIDEO || 'https://v1.pinimg.com/videos/mc/720p/f7/0a/36/f70a3609006289347ab59b2c781ecfef.mp4') },
+    premium:  { text: `💎 *نـظام بـريميوم*\nيـجب أن تـكون مـشتركاً بـريميوم لـاستخدام [ *${commandName}* ].`,      media: (process.env.ERROR_VIDEO || 'https://v1.pinimg.com/videos/mc/720p/f7/0a/36/f70a3609006289347ab59b2c781ecfef.mp4') },
+    group:    { text: `🏰 *لـلـمجموعات فـقط*\nالأمر [ *${commandName}* ] يـعمل حـصرياً داخـل مـجموعات الـشات.`,   media: (process.env.ERROR_VIDEO || 'https://v1.pinimg.com/videos/mc/720p/f7/0a/36/f70a3609006289347ab59b2c781ecfef.mp4') },
+    private:  { text: `👤 *لـلـدردشة الـخاصة فـقط*\nاسـتخدم [ *${commandName}* ] فـي الـخاص لـضمان الـسرية.`,    media: (process.env.ERROR_VIDEO || 'https://v1.pinimg.com/videos/mc/720p/f7/0a/36/f70a3609006289347ab59b2c781ecfef.mp4') },
+    admin:    { text: `🎖️ *لـلـمـشـرفـين فـقـط*\nيـجب أن تـكون مـشرفاً لـتنفيذ [ *${commandName}* ].`,            media: (process.env.ERROR_VIDEO || 'https://v1.pinimg.com/videos/mc/720p/f7/0a/36/f70a3609006289347ab59b2c781ecfef.mp4') },
+    botAdmin: { text: `🤖 *بـوت أدمن مـطلوب*\nيـجب تـرقية الـبوت لـمـشرف لـتنفيذ [ *${commandName}* ].`,         media: (process.env.ERROR_VIDEO || 'https://v1.pinimg.com/videos/mc/720p/f7/0a/36/f70a3609006289347ab59b2c781ecfef.mp4') },
+    restrict: { text: `🚫 *مـيزة مـعطلة*\nهـذه الـميزة مـغلقة حـالياً مـن قـبل الإدارة الـعليا.`,                 media: (process.env.ERROR_VIDEO || 'https://v1.pinimg.com/videos/mc/720p/f7/0a/36/f70a3609006289347ab59b2c781ecfef.mp4') }
   }[type]
 
   if (!data) return
 
   const nl = global.newsletters[Math.floor(Math.random() * global.newsletters.length)]
-  const finalMsg = `${decoration}\n\n${data.text}\n\nبـواسطة: *𝐋𝐎𝐘𝐃 𝐁𝐎𝐓*\n${decoration}`
+  const finalMsg = `${decoration}\n\n${data.text}\n\nبـواسطة: *🕷️ 𝐒𝐏𝐈𝐃𝐄𝐑*\n${decoration}`
 
   const messageOptions = {
     caption: finalMsg,
@@ -344,8 +343,8 @@ global.dfail = async (type, m, conn) => {
       forwardedNewsletterMessageInfo: { newsletterJid: nl.newsletterJid, newsletterName: nl.newsletterName, serverMessageId: Math.floor(Math.random() * 9999) + 1 },
       externalAdReply: {
         showAdAttribution: true,
-        title: `𝐋𝐎𝐘𝐃 𝐁𝐎𝐓 : تـنبيه الـصلاحيات ⚠️`,
-        body: `تـم حـظر الـإجراء بـواسطة 𝐋𝐎𝐘𝐃`,
+        title: `🕷️ 𝐒𝐏𝐈𝐃𝐄𝐑 : تـنبيه الـصلاحيات ⚠️`,
+        body: `تـم حـظر الـإجراء بـواسطة 𝑺𝒑𝒊𝒅𝒆𝒓`,
         thumbnailUrl: javierImg,
         sourceUrl: 'https://whatsapp.com/channel/0029Vb6kG3s0AgW2lYD8ad1L'
       }
@@ -848,7 +847,7 @@ async function writeExif(media, metadata) {
 
     const img = new webp.Image()
 
-    const json = { "sticker-pack-id": `https://github.com/Loydsumer`, "sticker-pack-name": metadata.packname, "sticker-pack-publisher": metadata.author, "emojis": metadata.categories ? metadata.categories : [""] }
+    const json = { "sticker-pack-id": `https://github.com/dwhhhg8-code`, "sticker-pack-name": metadata.packname, "sticker-pack-publisher": metadata.author, "emojis": metadata.categories ? metadata.categories : [""] }
 
     const exifAttr = Buffer.from([0x49,0x49,0x2A,0x00,0x08,0x00,0x00,0x00,0x01,0x00,0x41,0x57,0x07,0x00,0x00,0x00,0x00,0x00,0x16,0x00,0x00,0x00])
 
@@ -960,7 +959,7 @@ async function writeExifImg(media, metadata) {
 
     const img = new webp.Image()
 
-    const json = { "sticker-pack-id": `https://github.com/Loydsumer`, "sticker-pack-name": metadata.packname, "sticker-pack-publisher": metadata.author, "emojis": metadata.categories ? metadata.categories : [""] }
+    const json = { "sticker-pack-id": `https://github.com/dwhhhg8-code`, "sticker-pack-name": metadata.packname, "sticker-pack-publisher": metadata.author, "emojis": metadata.categories ? metadata.categories : [""] }
 
     const exifAttr = Buffer.from([0x49,0x49,0x2A,0x00,0x08,0x00,0x00,0x00,0x01,0x00,0x41,0x57,0x07,0x00,0x00,0x00,0x00,0x00,0x16,0x00,0x00,0x00])
 
@@ -996,7 +995,7 @@ async function writeExifVid(media, metadata) {
 
     const img = new webp.Image()
 
-    const json = { "sticker-pack-id": `https://github.com/Loydsumer`, "sticker-pack-name": metadata.packname, "sticker-pack-publisher": metadata.author, "emojis": metadata.categories ? metadata.categories : [""] }
+    const json = { "sticker-pack-id": `https://github.com/dwhhhg8-code`, "sticker-pack-name": metadata.packname, "sticker-pack-publisher": metadata.author, "emojis": metadata.categories ? metadata.categories : [""] }
 
     const exifAttr = Buffer.from([0x49,0x49,0x2A,0x00,0x08,0x00,0x00,0x00,0x01,0x00,0x41,0x57,0x07,0x00,0x00,0x00,0x00,0x00,0x16,0x00,0x00,0x00])
 
@@ -1104,11 +1103,11 @@ async function welcomeHandler(iswel, isleft, loyd, anu) {
 
     try { avatarUrl = await loyd.profilePictureUrl(num, 'image') }
 
-    catch { avatarUrl = 'https://files.catbox.moe/lgrhj3.jpg' }
+    catch { avatarUrl = 'https://i.pinimg.com/originals/5b/d6/37/5bd6378ac016bb7a79058427fea61c90.jpg' }
 
     try { ppgroup = await loyd.profilePictureUrl(anu.id, 'image') }
 
-    catch { ppgroup = 'https://files.catbox.moe/lgrhj3.jpg' }
+    catch { ppgroup = 'https://i.pinimg.com/originals/5b/d6/37/5bd6378ac016bb7a79058427fea61c90.jpg' }
 
     if (anu.action == 'add' && (iswel || global.db.data.chats[anu.id]?.welcome)) {
 
@@ -1244,7 +1243,7 @@ async function setupHandler(loyd, store) {
   const _origSend = loyd.sendMessage.bind(loyd)
   loyd.sendMessage = async (jid, content, options = {}) => {
     if (content && typeof content === 'object' && !content.react) {
-      const nl = (global.newsletters || [])[Math.floor(Math.random() * (global.newsletters || [{ newsletterJid: '120363402804601196@newsletter', newsletterName: 'LOYD' }]).length)]
+      const nl = (global.newsletters || [])[Math.floor(Math.random() * (global.newsletters || [{ newsletterJid: '120363402804601196@newsletter', newsletterName: 'Spider' }]).length)]
       const existing = content.contextInfo || {}
       if (!existing.forwardedNewsletterMessageInfo) {
         content.contextInfo = {
@@ -1941,7 +1940,7 @@ const rainbowText = [
 
   `👤 Owner Name : ${global.ownername}`,
 
-  `⚙️  Bot Type   : LOYD (CJS)`,
+  `⚙️  Bot Type   : Spider (CJS)`,
 
   `📦 Version     : ${global.version}`,
 
@@ -2102,7 +2101,7 @@ async function startBot() {
       // ─── كلاهما فارغان ← شرح ووقف ───────────────────────────
       console.log(
         `\n${_div}\n` +
-        `${chalk.bgRed.white.bold(' 𝐋𝐎𝐘𝐃 𝐁𝐎𝐓 ')} ${chalk.red('⚠️  إعداد مطلوب / Setup Required')}\n\n` +
+        `${chalk.bgRed.white.bold(' 🕷️ 𝐒𝐏𝐈𝐃𝐄𝐑 ')} ${chalk.red('⚠️  إعداد مطلوب / Setup Required')}\n\n` +
         `${chalk.yellow('افتح loyd.js وضع رقمك في أحد هذين الخيارين:')}\n` +
         `${chalk.yellow('Open loyd.js and put your number in one of these:')}\n\n` +
         `  ${chalk.cyan('global.codeNumber')} ${chalk.white('= "49176****"')}  ${chalk.gray('← 🔑 Pairing Code (موصى به / recommended)')}\n` +
@@ -2118,7 +2117,7 @@ async function startBot() {
       _loginPhone  = _code
       console.log(
         `\n${_div}\n` +
-        `${chalk.bgHex('#9B59B6').white.bold(' 𝐋𝐎𝐘𝐃 𝐁𝐎𝐓 ')} ${chalk.gray('First-time Login')}\n\n` +
+        `${chalk.bgHex('#9B59B6').white.bold(' 🕷️ 𝐒𝐏𝐈𝐃𝐄𝐑 ')} ${chalk.gray('First-time Login')}\n\n` +
         `${chalk.hex('#2ECC71')('🔑 وضع Pairing Code — سيظهر الكود بعد الاتصال')}\n` +
         `${chalk.hex('#2ECC71')('🔑 Pairing Code mode — code will appear after connecting')}\n\n` +
         `${chalk.hex('#F1C40F')('📱 الرقم / Number: ')}${chalk.white(`+${_loginPhone}`)}\n` +
@@ -2129,7 +2128,7 @@ async function startBot() {
       _loginMethod = 'qr'
       console.log(
         `\n${_div}\n` +
-        `${chalk.bgHex('#9B59B6').white.bold(' 𝐋𝐎𝐘𝐃 𝐁𝐎𝐓 ')} ${chalk.gray('First-time Login')}\n\n` +
+        `${chalk.bgHex('#9B59B6').white.bold(' 🕷️ 𝐒𝐏𝐈𝐃𝐄𝐑 ')} ${chalk.gray('First-time Login')}\n\n` +
         `${chalk.hex('#3498DB')('📷 وضع QR Code — امسح الكود بالواتساب')}\n` +
         `${chalk.hex('#3498DB')('📷 QR Code mode — scan the code below with WhatsApp')}\n` +
         `${_div}\n`
@@ -2185,7 +2184,7 @@ async function startBot() {
           const _div = chalk.hex('#9B59B6')('━'.repeat(48))
           console.log(
             `\n${_div}\n` +
-            `${chalk.bgHex('#9B59B6').white.bold(' 𝐋𝐎𝐘𝐃 𝐁𝐎𝐓 ')} ${chalk.gray('Pairing Code')}\n\n` +
+            `${chalk.bgHex('#9B59B6').white.bold(' 🕷️ 𝐒𝐏𝐈𝐃𝐄𝐑 ')} ${chalk.gray('Pairing Code')}\n\n` +
             `  ${chalk.hex('#F1C40F')('📱 Phone  :')} ${chalk.white(`+${_loginPhone}`)}\n` +
             `  ${chalk.hex('#F1C40F')('🔑 Code   :')} ${chalk.green.bold(code)}\n\n` +
             `  ${chalk.gray('Open WhatsApp → Linked Devices → Link a Device → enter this code')}\n` +
