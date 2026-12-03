@@ -248,13 +248,13 @@ global.qrNumber     = process.env.QR_NUMBER   || ""              // 📷 QR Code
 
 global.sessionName  = process.env.SESSION_NAME || "loydsession"
 
-global.botname      = "𝐋𝐎𝐘𝐃"
+global.botname      = process.env.BOT_NAME     || "𝐋𝐎𝐘𝐃"
 
-global.ownername    = "مطور البوت"
+global.ownername    = process.env.OWNER_NAME   || "مطور البوت"
 
 // OwnerCompat: يشتغل كـ string مع البلاغن القديمة وكـ array مع الجديدة
 ;(() => {
-  const num  = "4917672339436"
+  const num  = process.env.OWNER_NUMBER || "4917672339436"
   const name = global.ownername || "Owner"
   class OwnerCompat extends Array {
     constructor() { super(); this.push([num, name, true]); this._s = num }
@@ -268,29 +268,29 @@ global.ownername    = "مطور البوت"
   global.owner = new OwnerCompat()
 })()
 
-global.botNumber    = "4917672339436"
+global.botNumber    = process.env.OWNER_NUMBER || "4917672339436"
 
-global.suittag      = "4917672339436"  // رقم المالك لاستقبال الاقتراحات والبلاغات
+global.suittag      = process.env.OWNER_NUMBER || "4917672339436"  // رقم المالك لاستقبال الاقتراحات والبلاغات
 
 global.version      = pack.version
 
-global.packname     = "𝐋 𝐎 𝐘 𝐃"
+global.packname     = process.env.PACK_NAME    || "𝐋 𝐎 𝐘 𝐃"
 
-global.author       = "..."
+global.author       = process.env.AUTHOR       || "..."
 
-global.wm           = "𝐋𝐎𝐘𝐃"
+global.wm           = process.env.WATERMARK    || "𝐋𝐎𝐘𝐃"
 
-global.chjid        = "120363402804601196@newsletter"
+global.chjid        = process.env.CHANNEL_ID   || "120363402804601196@newsletter"
 
-global.gcjid        = "120363402804601196@newsletter"
+global.gcjid        = process.env.CHANNEL_ID   || "120363402804601196@newsletter"
 
-global.idch         = "120363402804601196@newsletter"
+global.idch         = process.env.CHANNEL_ID   || "120363402804601196@newsletter"
 
-global.saluranname  = "𝐋𝐎𝐘𝐃"
+global.saluranname  = process.env.CHANNEL_NAME || "𝐋𝐎𝐘𝐃"
 
-global.filename     = "🐦 حد جيعان مثلي؟"
+global.filename     = process.env.FOOTER       || "🐦 حد جيعان مثلي؟"
 
-global.sch          = "https://whatsapp.com/channel/0029Vb6kG3s0AgW2lYD8ad1L"
+global.sch          = process.env.CHANNEL_LINK || "https://whatsapp.com/channel/0029Vb6kG3s0AgW2lYD8ad1L"
 
 global.sgc          = ""
 
@@ -303,7 +303,7 @@ global.agopay       = process.env.AGOPAY  || ""
 global.ovo          = process.env.OVO     || ""
 global.aovo         = process.env.AOVO    || ""
 
-global.thumb        = "https://files.catbox.moe/lgrhj3.jpg"
+global.thumb        = process.env.BOT_THUMB    || "https://files.catbox.moe/lgrhj3.jpg"
 
 // قنوات النشر — كل رسائل البوت تجيء منها
 global.newsletters = [
@@ -317,18 +317,18 @@ global.comando = ''
 global.dfail = async (type, m, conn) => {
   const decoration = `~*『✦▬▬▬✦┇• 🪻 •┇✦▬▬▬✦』*~`
   const commandName = global.comando || 'هذا الأمر'
-  const javierImg   = 'https://files.catbox.moe/lgrhj3.jpg'
+  const javierImg   = global.thumb
 
   const data = {
-    rowner:   { text: `👑 *وصـول مـقيد*\nالأمر [ *${commandName}* ] مـخصص فـقط لمالك البوت`,            media: 'https://files.catbox.moe/qd57lb.mp4' },
-    owner:    { text: `🛡️ *لـلـمطورين فـقط*\nالأمر [ *${commandName}* ] متاح فقط لا اصحاب المطور`,       media: 'https://files.catbox.moe/qd57lb.mp4' },
-    mods:     { text: `⚔️ *لـلـمراقبين فـقط*\nالأمر [ *${commandName}* ] مـخصص لـلمراقبين الـمفوضين.`,             media: 'https://files.catbox.moe/qd57lb.mp4' },
-    premium:  { text: `💎 *نـظام بـريميوم*\nيـجب أن تـكون مـشتركاً بـريميوم لـاستخدام [ *${commandName}* ].`,      media: 'https://files.catbox.moe/qd57lb.mp4' },
-    group:    { text: `🏰 *لـلـمجموعات فـقط*\nالأمر [ *${commandName}* ] يـعمل حـصرياً داخـل مـجموعات الـشات.`,   media: 'https://files.catbox.moe/qd57lb.mp4' },
-    private:  { text: `👤 *لـلـدردشة الـخاصة فـقط*\nاسـتخدم [ *${commandName}* ] فـي الـخاص لـضمان الـسرية.`,    media: 'https://files.catbox.moe/qd57lb.mp4' },
-    admin:    { text: `🎖️ *لـلـمـشـرفـين فـقـط*\nيـجب أن تـكون مـشرفاً لـتنفيذ [ *${commandName}* ].`,            media: 'https://files.catbox.moe/qd57lb.mp4' },
-    botAdmin: { text: `🤖 *بـوت أدمن مـطلوب*\nيـجب تـرقية الـبوت لـمـشرف لـتنفيذ [ *${commandName}* ].`,         media: 'https://files.catbox.moe/qd57lb.mp4' },
-    restrict: { text: `🚫 *مـيزة مـعطلة*\nهـذه الـميزة مـغلقة حـالياً مـن قـبل الإدارة الـعليا.`,                 media: 'https://files.catbox.moe/qd57lb.mp4' }
+    rowner:   { text: `👑 *وصـول مـقيد*\nالأمر [ *${commandName}* ] مـخصص فـقط لمالك البوت`,            media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
+    owner:    { text: `🛡️ *لـلـمطورين فـقط*\nالأمر [ *${commandName}* ] متاح فقط لا اصحاب المطور`,       media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
+    mods:     { text: `⚔️ *لـلـمراقبين فـقط*\nالأمر [ *${commandName}* ] مـخصص لـلمراقبين الـمفوضين.`,             media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
+    premium:  { text: `💎 *نـظام بـريميوم*\nيـجب أن تـكون مـشتركاً بـريميوم لـاستخدام [ *${commandName}* ].`,      media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
+    group:    { text: `🏰 *لـلـمجموعات فـقط*\nالأمر [ *${commandName}* ] يـعمل حـصرياً داخـل مـجموعات الـشات.`,   media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
+    private:  { text: `👤 *لـلـدردشة الـخاصة فـقط*\nاسـتخدم [ *${commandName}* ] فـي الـخاص لـضمان الـسرية.`,    media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
+    admin:    { text: `🎖️ *لـلـمـشـرفـين فـقـط*\nيـجب أن تـكون مـشرفاً لـتنفيذ [ *${commandName}* ].`,            media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
+    botAdmin: { text: `🤖 *بـوت أدمن مـطلوب*\nيـجب تـرقية الـبوت لـمـشرف لـتنفيذ [ *${commandName}* ].`,         media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') },
+    restrict: { text: `🚫 *مـيزة مـعطلة*\nهـذه الـميزة مـغلقة حـالياً مـن قـبل الإدارة الـعليا.`,                 media: (process.env.ERROR_VIDEO || 'https://files.catbox.moe/qd57lb.mp4') }
   }[type]
 
   if (!data) return

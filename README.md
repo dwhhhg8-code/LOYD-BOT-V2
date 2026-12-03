@@ -79,6 +79,14 @@ npm start
 | `SESSION_NAME` | اسم مجلد الجلسة (افتراضي: `loydsession`) |
 | `QRIS`, `DANA`, `GOPAY`, `OVO` | بيانات الدفع (اختياري) |
 | `PTERO_DOMAIN`, `PTERO_APIKEY` | إعدادات لوحة Pterodactyl (اختياري) |
+| `BOT_NAME` | اسم البوت الظاهر في القوائم والرسائل |
+| `OWNER_NAME` | اسم المالك |
+| `OWNER_NUMBER` | رقم المالك مع كود الدولة بدون `+` |
+| `BOT_THUMB` | رابط صورة/شعار البوت |
+| `PACK_NAME`, `AUTHOR`, `WATERMARK` | حقوق الملصقات والعلامة المائية |
+| `CHANNEL_NAME`, `CHANNEL_ID`, `CHANNEL_LINK` | اسم القناة ومعرّفها ورابطها |
+| `FOOTER` | النص أسفل الرسائل |
+| `ERROR_VIDEO` | فيديو رسائل رفض الصلاحيات (اختياري) |
 
 مثال:
 
@@ -94,6 +102,21 @@ global.ownername = "مطور البوت"
 global.botNumber = "4917672339436"
 global.suittag   = "4917672339436"
 global.thumb     = "https://files.catbox.moe/lgrhj3.jpg"
+```
+
+أو غيّر الهوية بالكامل (الاسم، الحقوق، الصور، القناة) بدون تعديل الكود:
+
+```bash
+BOT_NAME="𝐒𝐏𝐈𝐃𝐄𝐑" \
+OWNER_NAME="اسمك" \
+OWNER_NUMBER="4917672339436" \
+BOT_THUMB="https://example.com/spider.jpg" \
+PACK_NAME="𝐒 𝐏 𝐈 𝐃 𝐄 𝐑" \
+WATERMARK="𝐒𝐏𝐈𝐃𝐄𝐑" \
+CHANNEL_NAME="𝐒𝐏𝐈𝐃𝐄𝐑" \
+CHANNEL_ID="120363xxxxxxxxxx@newsletter" \
+CHANNEL_LINK="https://whatsapp.com/channel/xxxxxxxx" \
+npm start
 ```
 
 ---
