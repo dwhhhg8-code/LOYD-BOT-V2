@@ -1,7 +1,7 @@
 {
-  "name": "loyd-bot-v2",
-  "version": "2.0.0",
-  "description": "LOYD WhatsApp bot powered by flash-baileys",
+  "name": "spider-bot",
+  "version": "2.1.0",
+  "description": "Spider WhatsApp bot powered by flash-baileys",
   "main": "loyd.js",
   "scripts": {
     "start": "node loyd.js",
